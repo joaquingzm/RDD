@@ -1,1 +1,166 @@
-a
+----- Modelo OSI -----
+
+En el área de redes informáticas se divide un gran problema (red) en partes
+más chicas (modularización) llamadas capas, resultan entonces los modelos de
+capas, de los cuales el más conocido es el model OSI (Open System Interconnection).
+
+Se divide en 7 capas, de arriba hacia abajo:
+
+-- Aplicación / Procesos de red a aplicaciones --
+Proporciona servicios de red a usuario y aplicaciones.
+EJ: HTTP/HTTPS -> Para webs.
+    SMTP, POP3, IMAP -> Para correos electrónicos.
+
+-- Presentación / Representación de datos --
+Traduce datos, maneja cifrado, compresión y formatos. A su capa inferior
+(Sesión) le pasa los datos de la aplicación en formatos estándar de 
+comunicación o comprimidos. A su capa superior (Aplicación) le pasa los
+datos recibidos a algún formato conocido como jpg, mp3 o ASCII.
+EJ: JPEF, PNG, MP3/
+
+-- Sesión / Comunicación entres hosts --
+Establece, administra y termina sesiones entre aplicaciones.
+EJ: 
+
+-- Transporte / Comunicación de extremo a extremo --
+Se ocupa de aspectos de transporte entre hosts, confiabilidad en el 
+transporte de datos, detección y repureación de errores y flujo de información
+EJ: Quiero subir un PDF a un servidor, utilizando TCP (forma de mandar
+datos) este divide mi PDF en segmentos y envía el PDF por segmentos al 
+servidor.
+
+-- Red / Direccionamiento y mejor ruta --
+Encargada del direccionamiento lógico y del enrutamiento, mueve paquetes
+de origen a destino.
+EJ: Mi computadora tiene una IP local y Google tiene una IP pública, para
+establecer comunicación, mi PC arma un paqute IP con mi IP (origen) y la de
+Google (destino), el router de casa lee el paquete, ve que la IP no está en
+la red local y se encarga de acceder a la de Google (de formas que no tengo
+idea).
+
+-- Enlace de datos --
+Transferencia de datos seguros, sincronización, control de errores y de
+flujo. Se encarga del direccionamiento físico.
+EJ: Si se tiene una computadora conectada por cable a un switch y de ahí
+a otra computadora, cuando mi computadora quiere enviar un mensaje a la 
+otra, la capa de enlace arma una Trama Ethernet que incluye dirección
+de origen, de destino y datos de control + datos reales, esto es leído por 
+el switch y estable la comunicación entre ambas computadoras.
+
+-- Física --
+Características mecánicas, eléctricas y funcionales del procedimiento
+para acceder al medio físico.
+EJ: Transmitir bits (0 y 1) como señales eléctricas, ópticas o de radio
+como por cables ethernet (fibra óptica, coaxial), WIFI o Bluetooth.
+
+----------------
+
+1) Identifique la capa del modelo OSI que maneja los siguientes aspectos:
+a) Establece el método de acceso al medio.
+b) Determinar que ruta seguirán los paquetes a través de la red.
+c) Codificación de datos en forma estándar.
+
+a) Enlace de datos
+b) Red
+c) Presentación
+
+2) Indique con que capa se identifican estos términos:
+a) Frame
+b) Datagrama
+c) Segmento
+d) Paquete
+
+a) Acceso a red 
+b) Transporte (UDP)
+c) Transporte (TCP)
+d) Internet
+
+3) ¿Cuál es la capa del modelo OSI que se encarga de la comunicación de red
+confiable entre nodos finales y proporciona mecanismos para establecer, mantener
+y terminar circuitos virtuales, detección y recuperación de errores de transporte y
+control de flujo de información? Justifique su respuesta.
+a) Capa física
+b) Capa de enlace de datos
+c) Capa de red
+d) Capa de transporte
+
+d)
+
+4) ¿Cuál de las siguientes opciones describe mejor la función de la capa de
+presentación? Justifique su respuesta.
+a) Es responsable de la comunicación confiable de red entre nodos finales
+b) Se ocupa de las estructuras de datos y de la sintaxis de transferencia de datos
+de negociación
+c) Proporciona conectividad y selección de rutas entre dos sistemas finales
+d) Administra el intercambio de datos entre capas
+
+b)
+
+5) En el modelo TCP/IP ¿qué capa se encarga de resolver los conflictos que se
+generan cuando se intenta enviar un paquete a través de distintas redes?
+a) Transporte
+b) Internet
+c) Red
+d) Aplicación
+
+b) 
+
+6) ¿Qué capas del modelo OSI debe implementar una tarjeta de red (NIC)?
+
+Capa física y capa de enalce de datos
+
+7) ¿Cuál es el orden correcto de los pasos del proceso de encapsulamiento? Justifique
+su respuesta.
+a) Bits, datos, paquetes, tramas
+b) Datos, tramas, paquetes, segmentos, bits
+c) Datos, segmentos, paquetes, tramas, bits
+d) Bits, tramas, datos, paquetes
+
+c)  
+
+8) El nivel de aplicación genera 40 bytes de información para ser transmitidas. Si cada
+capa del modelo OSI agrega 8 bytes de encabezamiento, determine la eficiencia de
+esta transmisión. ¿Y si genera 100 bytes de información?
+
+Datos útiles: 40bytes
+Datos agregados: nroCapas x 8 bytes = 7x8bytes = 56bytes
+Datos totales: DatosÚtiles + DatosAgregados = 96bytes
+Eficiencia de transmisión: DatosÚtiles/DatosTotales = 40/96 = 41%
+
+Datos útiles: 100bytes
+Datos agregados: nroCapas x 8 bytes = 56bytes
+Datos totales: DatosÚtiles + DatosAgregados = 156bytes
+Eficiencia de transmisión: DatosÚtiles/DatosTotales = 100/156 = 64%
+
+
+9) Se desea transmitir 100 bytes de información. El sistema transmite 1 byte por
+segundo y las capas del modelo OSI agregan 1 byte de encabezamiento en total.
+Se decide segmentar la información y enviarla en tramas de 10 bytes.
+a) ¿Cuánto tiempo demorará en enviar toda la información?
+b) Si se decide segmentar en tramas de 4 bytes, ¿Cuánto demorará en este caso?
+c) Suponer que al inicio de la transmisión se genera ruido durante 1 segundo y eso
+provoca la pérdida de la información, por lo que se deberá retransmitir aquello
+que se perdió. Calcular nuevamente los puntos a y b.
+d) Suponer ahora que hay 1 segundo de ruido al inicio y otro en la mitad de la
+transmisión. Volver a calcular a y b.
+
+
+
+10) Un sistema tiene una jerarquía de protocolos de n niveles. Las aplicaciones generan
+mensajes de 300 bytes de longitud. A cada uno de los niveles es necesario añadir
+una cabecera de 10 bytes.
+a) ¿Qué porcentaje de la tasa de la red se rellena con cabeceras? ¿Y en el caso
+de un modelo OSI?
+b) Si no se quiere perder más del 10% de la capacidad (tasa de red) ¿Cuál es el
+tamaño máximo del campo de cabecera para cada capa (suponiendo que en
+todas es el mismo)? ¿Y en el caso de un modelo OSI?
+11) Se desea transmitir un mensaje de 100000 bytes a través de un sistema basado en
+el modelo OSI. Suponer que el mensaje indicado se introduce directamente en la
+capa de trasporte (ya tiene incluidas sus cabeceras). A continuación, se indican las
+características de cada uno de los niveles involucrados.
+i) Nivel de transporte. El tamaño máximo de la SDU (unidad de datos del
+servicio) de transporte es de 1800 bytes. El protocolo de transporte utilizado
+introduce cabeceras de 8 bytes (PCI, información de control del protocolo)).
+ii) Nivel de red. El tamaño máximo de la SDU del nivel de red es de 65535
+bytes. El protocolo utilizado es IP (Internet Protocol), que introduce
+cabeceras de 20 bytes (PCI).
