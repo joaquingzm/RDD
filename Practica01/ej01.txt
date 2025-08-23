@@ -144,7 +144,30 @@ que se perdió. Calcular nuevamente los puntos a y b.
 d) Suponer ahora que hay 1 segundo de ruido al inicio y otro en la mitad de la
 transmisión. Volver a calcular a y b.
 
+a)
+Se tiene por cada trama(frame): 10bytes de datos útiles + 1byte en total de encabezado
+= 11bytes por trama
+Una trama tarda en transmitirse: 11bytes/(1byte/s) = 11segundos
+Para transmitir 100bytes en tramas de 10bytes se necesitarán: 100bytes/10bytes = 10 tramas
+Se necesitará en total para transmitir las 10 tramas: 11s x 10 tramas = 110seg
 
+b) 
+1 Trama: 4bytes (datos útiles) + 1byte (encabezado) = 5bytes
+1 Trama tarda: 5bytes/(1byte/seg) = 5seg
+Tramas para 100bytes: 100/4 = 25 tramas
+Tiempo para transmitir 25 tramas: 5seg x 25 = 125seg
+
+c)
+Como el ruido nos arruina 1 byte de una trama, esa trama se descarta y se vuelve a
+transmitir, por lo que en cada caso eso suma:
+Caso a): 110s + 11s = 121s
+Caso b): 125s + 5s = 130s
+
+d)
+Como el ruido nos arruina 1 byte, como ahora sucede 2 veces habrá que volver a 
+transmitir 2 tramas:
+Caso a): 110s + 2x11s = 132s
+Caso b): 110s + 2x5s = 135s
 
 10) Un sistema tiene una jerarquía de protocolos de n niveles. Las aplicaciones generan
 mensajes de 300 bytes de longitud. A cada uno de los niveles es necesario añadir
@@ -154,6 +177,27 @@ de un modelo OSI?
 b) Si no se quiere perder más del 10% de la capacidad (tasa de red) ¿Cuál es el
 tamaño máximo del campo de cabecera para cada capa (suponiendo que en
 todas es el mismo)? ¿Y en el caso de un modelo OSI?
+
+Número de capas: NC
+Longitud mensajes de app: L
+Longitud de cabecera por caba: LC
+
+a)
+Tamaño del dato total: NCxLC + L
+Porcentaje de cabeceras en del dato: NCxLC/(NCxLC+L)
+Porcentaje de cabeceras en el dato para modelo OSI, NC=7, LC=10B y L=300B: 18%
+
+b)
+Buscando que como máximo la tasa de red sea 10% se tiene:
+Tasa de red = NCxLC/(NCxLC+L)
+0.1 = NCxLC/(NCxLC+L)
+0.1x(NCxLC+L) = NCxLC
+0.1xL = NCxLCx0.9
+LC = 0.1xL/(NCx0.9)
+
+Para el caso OSI, con L=300B y NC=7:
+LC = 4.76 = 4B
+
 11) Se desea transmitir un mensaje de 100000 bytes a través de un sistema basado en
 el modelo OSI. Suponer que el mensaje indicado se introduce directamente en la
 capa de trasporte (ya tiene incluidas sus cabeceras). A continuación, se indican las
@@ -164,3 +208,33 @@ introduce cabeceras de 8 bytes (PCI, información de control del protocolo)).
 ii) Nivel de red. El tamaño máximo de la SDU del nivel de red es de 65535
 bytes. El protocolo utilizado es IP (Internet Protocol), que introduce
 cabeceras de 20 bytes (PCI).
+iii) Nivel de enlace. El nivel de enlace utilizado en el sistema introduce
+cabeceras de 6 bytes (PCI).
+iv) Nivel físico: no se introducen cabeceras (PCI).
+Se pide:
+a) Calcular el número de PDU´s de nivel de transporte que se generan, así como
+el tamaño de las SDU´s que se le van a pasar al nivel de red (IP), sabiendo que
+el nivel de transporte genera una PDU por cada SDU de transporte.
+b) Suponiendo que el tamaño máximo de SDU que acepta el nivel de enlace es de
+4096 bytes, calcular el porcentaje de la capacidad del medio que se dedica a
+transmitir cabeceras.
+c) Se sustituye ahora el nivel de enlace del punto anterior por otro nivel de enlace
+cuya SDU máxima es de 512 bytes. En estas condiciones la PDU de nivel 3 que
+se obtendría en la situación anterior es de un tamaño superior a la SDU máxima
+admisible por el nivel de enlace. Para resolver el problema, el nivel de red debe
+fragmentar la SDU a transmitir en unidades más pequeñas, con el fin de que
+puedan entregarse al interfaz del servicio del nivel de enlace. En el caso de IP,
+se puede resumir brevemente el procedimiento de fragmentación como sigue:
+i) Si el tamaño de la PDU de nivel de red que se tiene que enviar es menor o
+igual que el tamaño máximo de la SDU de nivel de enlace, no se hace
+fragmentación.
+ii) En caso contrario, el nivel IP fragmenta de la siguiente forma: se divide la
+SDU de nivel 3 en tantos fragmentos como sean necesarios, y cada uno de
+ellos se transmite en una PDU de nivel 3. El tamaño de cada una de estas
+PDU´s será igual al de la SDU máxima de nivel de enlace, excepto el de la
+última PDU, que puede que sea menor.
+En estas condiciones, se pide calcular el número de PDU´s de nivel de red que
+se generan por cada SDU de nivel de red, así como la longitud de cada una de
+las PDU´s. Calcule también el porcentaje de la capacidad del medio que se
+emplea en transmitir cabeceras durante la transferencia del mensaje
+

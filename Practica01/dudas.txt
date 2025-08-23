@@ -3,4 +3,4 @@ de "Frame" este corresponde a la capa "Enlace de datos" o "Acceso a red"?
 Porque en el gráfico del power pg61 como que se muestra el interior de la
 capa "Acceso a red" y conecta "Enlace de datos".
 
-
+Ej11) Hacer en clase para consultar con el profe
